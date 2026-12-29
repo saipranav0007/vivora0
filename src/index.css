@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f5f7f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf2f0;
+  --border-subtle: #dce4e1;
+  --border-strong: #c2cfca;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --brand: #0f766e;
+  --brand-hover: #0d5e58;
+  --brand-soft: #e6f4f1;
+  --brand-soft-border: #b6ded6;
+  --accent-blue: #0369a1;
+  --accent-blue-soft: #e0f2fe;
+  --radius-card: 16px;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 8px 28px rgba(15, 23, 42, 0.09);
+  --app-font-size: 16px;
+}
+
+html {
+  font-size: var(--app-font-size);
+  scroll-behavior: smooth;
+}
+
+html.font-standard {
+  --app-font-size: 15.5px;
+}
+
+html.font-large {
+  --app-font-size: 17.5px;
+}
+
+html.font-xlarge {
+  --app-font-size: 19.5px;
+}
+
+html.high-contrast {
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border-subtle: #475569;
+  --border-strong: #0f172a;
+  --text-primary: #020617;
+  --text-secondary: #1e293b;
+  --text-muted: #334155;
+  --brand: #065f46;
+  --brand-hover: #064e3b;
+}
+
+html.lightweight-mode {
+  --shadow-card: none;
+  --shadow-elevated: none;
+}
+
+html.lightweight-mode *,
+html.lightweight-mode *::before,
+html.lightweight-mode *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family:
+    'Inter',
+    'Noto Sans Telugu',
+    'Noto Sans Devanagari',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family:
+    'Plus Jakarta Sans',
+    'Noto Sans Telugu',
+    'Noto Sans Devanagari',
+    'Inter',
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.vivora-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.vivora-card-hover {
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.vivora-card-hover:hover {
+  border-color: var(--brand-soft-border);
+  box-shadow: 0 4px 18px rgba(15, 118, 110, 0.08);
+}
+
+.vivora-btn-primary {
+  background-color: var(--brand);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+
+.vivora-btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-hover);
+}
+
+.vivora-btn-primary:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.vivora-btn-secondary {
+  background-color: #ffffff;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  font-weight: 600;
+  border-radius: 12px;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.vivora-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.vivora-input {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.vivora-input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5d1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 220ms ease-out;
+}
